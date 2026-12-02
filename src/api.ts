@@ -1,10 +1,6 @@
 import type { Book } from './task1-types';
 
-let API_URL = import.meta.env.VITE_BOOKS_API_URL?.trim().replace(/\/+$/, '');
-
-export function configureBooksApi(url: string): void {
-  API_URL = url.trim().replace(/\/+$/, '');
-}
+const API_URL = 'https://6afd8c232a9c141d36b8a904.mockapi.io/api/books';
 
 interface BookDTO {
   id: string;
@@ -35,9 +31,6 @@ function mapToServer(book: Book): BookDTO {
 }
 
 export async function fetchBooks(): Promise<Book[]> {
-  if (!API_URL) {
-    throw new Error('Укажите адрес ресурса books в VITE_BOOKS_API_URL в файле .env.local.');
-  }
   const response = await fetch(API_URL);
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
